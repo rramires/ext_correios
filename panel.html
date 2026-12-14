@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rastro em Lote</title>
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="libs/jspdf.umd.min.js"></script>
+  <script defer src="libs/fflate.min.js"></script>
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <section class="card entry" aria-labelledby="title">
+      <header>
+        <h1 id="title">Rastro em Lote</h1>
+        <p>Cole códigos dos Correios para consultar e baixar o histórico de cada objeto.</p>
+      </header>
+      <form id="lookup">
+        <label for="codes">Códigos e nomes dos arquivos</label>
+        <textarea id="codes" rows="4" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="paste-help" placeholder="AA000000001BR&#9;Referência do arquivo"></textarea>
+        <p class="hint" id="paste-help">Cole as duas colunas do Excel ou apenas os códigos. A ordem da colagem é mantida.</p>
+        <div class="overflow" id="overflow" hidden>
+          <p id="overflow-message" role="status"></p>
+          <label for="remaining">Códigos restantes</label>
+          <textarea id="remaining" rows="3" wrap="off" readonly></textarea>
+        </div>
+        <div class="actions">
+          <button class="button primary" id="search" type="submit">Consultar objetos</button>
+          <button class="button secondary" id="security" type="button" hidden>Ver verificação dos Correios</button>
+          <span id="status" role="status"></span>
+        </div>
+      </form>
+      <dialog id="confirm" aria-labelledby="confirm-title">
+        <form method="dialog">
+          <h2 id="confirm-title">Continuar sem nome de arquivo?</h2>
+          <p id="confirm-message"></p>
+          <div class="actions">
+            <button value="no" class="button secondary" autofocus>Não</button>
+            <button value="yes" class="button primary">Sim</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <section class="card results" id="results" aria-labelledby="results-title" hidden>
+      <header class="results-header">
+        <div>
+          <h2 id="results-title">Resultados</h2>
+          <p id="count"></p>
+        </div>
+        <button class="button primary" id="download-all" type="button">Baixar todos (.zip)</button>
+      </header>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de resultados">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Objeto</th>
+              <th scope="col">Status</th>
+              <th scope="col">Entrega / previsão</th>
+              <th scope="col">PDF</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Rastro em Lote",
+  "version": "1.0.0",
+  "description": "Consulta códigos dos Correios colados do Excel e exporta os históricos em PDF.",
+  "action": {
+    "default_title": "Abrir Rastro em Lote"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://rastreamento.correios.com.br/app/index.php*"],
+      "js": ["correios.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html"],
+      "matches": ["https://rastreamento.correios.com.br/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'self'; img-src 'self' data: blob:; connect-src 'none'; frame-ancestors https://rastreamento.correios.com.br"
+  }
+}
