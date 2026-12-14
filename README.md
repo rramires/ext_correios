@@ -25,6 +25,10 @@ Os nomes da planilha ficam no painel da extensão. Apenas os códigos são preen
 
 [jsPDF 4.2.1](https://github.com/parallax/jsPDF/releases/tag/v4.2.1) e [fflate 0.8.4](https://www.npmjs.com/package/fflate/v/0.8.4) já estão em `libs/`, com as respectivas licenças. Não é preciso instalar dependências nem carregar bibliotecas de um CDN.
 
+## Histórico de desenvolvimento
+
+O arquivo local `docs/conversa.md` contém todo o chat com o Codex usado para criar e atualizar esta extensão. As próximas conversas sobre alterações serão acrescentadas ao mesmo arquivo.
+
 ## Licença
 
 O código da extensão é distribuído sob a [licença MIT](LICENSE).
