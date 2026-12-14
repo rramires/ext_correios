@@ -27,7 +27,7 @@ Os nomes da planilha ficam no painel da extensão. Apenas os códigos são preen
 
 ## Histórico de desenvolvimento
 
-O arquivo local `docs/conversa.md` contém todo o chat com o Codex usado para criar e atualizar esta extensão. As próximas conversas sobre alterações serão acrescentadas ao mesmo arquivo.
+O [histórico da conversa com o Codex](docs/conversa.md) reúne o chat usado para criar e atualizar esta extensão. A versão pública usa códigos fictícios e traz capturas com os identificadores, as cidades, as datas, os horários e o endereço da agência ocultados. As próximas conversas sobre alterações serão acrescentadas ao mesmo arquivo.
 
 ## Licença
 
